@@ -1,0 +1,9 @@
+# Painted illustrations for math002 (free FLUX.1-schnell Space). Run: python scripts/flux_art.py episodes/math002/art.yaml
+output: output/math002/art
+style: soft painterly children's book illustration, gentle shading, warm cozy colors, cute, high quality, no text
+images:
+  stage: { prompt: "an empty cartoon game show stage, red velvet curtains on both sides, colorful spotlights from above, glowing purple stage floor, dark purple backdrop with twinkling lights, no doors, no people" }
+  door:  { prompt: "a single closed purple wooden door with a round gold knob, front view, standing upright, simple panels, plain white background", w: 640, h: 1024 }
+  glow:  { prompt: "an open doorway interior glowing with warm golden light and sparkles, empty, front view", w: 640, h: 1024 }
+  goat:  { prompt: "a cute cartoon white goat sitting and smiling, small horns, full body, plain white background", w: 768, h: 768 }
+  car:   { prompt: "a shiny red cartoon car with a big bow on top, front three-quarter view, full car visible, plain white background", w: 768, h: 768 }
