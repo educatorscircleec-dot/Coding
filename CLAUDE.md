@@ -15,6 +15,9 @@ The owner has said: **never use paid things.** This applies to every task in thi
     CreativeML OpenRAIL-M + LCM-LoRA), the owner's own art in `brand/`, or existing backgrounds.
 - If something truly can't be done for free, say so plainly and stop. Don't propose a paid
   workaround.
+- Nothing may require the owner to download or install anything on their phone (no apps, no
+  local tools). Everything runs in this cloud workspace, and the owner only receives finished files
+  or browser links.
 - Use only commercially licensed models (EduCrew is a business), e.g. no non-commercial
   licences such as RMBG-1.4.
 
