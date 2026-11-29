@@ -18,7 +18,7 @@ shots:
 - id: setup
   lines:
   - id: L01
-    sticker: pose_thinking
+    sticker: learning_on_the_go
     line: Three doors. Behind one is a car. Behind the other two, goats.
     doors:
       intro: true

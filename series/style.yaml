@@ -33,9 +33,10 @@ brand:
     enabled: true
     name: EduCrew Academic Solutions
     lines:
-      - "Academic Content | Curriculum | Instructional Design"
-      - "{y:Mathematics}  •  {p:English Language Arts}  •  {g:Science}"
-      - "End-to-end academic projects for K-12 and beyond"
-    cta: "Follow for more!"
-    sticker: teach_inspire
-    voice: "Brought to you by EduCrew Academic Solutions. Academic content, curriculum and instructional design, for K-12 and beyond. Follow for more!"
+      - "Curriculum-aligned content"
+      - "Storyboards & LMS course design"
+      - "Tailored to your scope of work"
+    cta: "Follow us for more!"
+    # service badges shown on the end card (brand/badges), instead of a host sticker
+    badges: [curriculum, standards_aligned, instructional_design, assessment, quality_assurance, k12_solutions]
+    voice: "At EduCrew Academic Solutions, we create curriculum-aligned content and design storyboards and LMS courses, tailored to your scope of work. Follow us for more!"

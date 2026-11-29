@@ -21,6 +21,12 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from .compose import _font, _round_logo
 from .motion import INK, _with_shadow, ease, ease_out_back, load_sticker_frames
+def art_path(root, name):
+    """A sticker name may be a host pose (brand/stickers) or a service badge (brand/badges)."""
+    b = root / "brand" / "badges" / f"{name}.png"
+    return b if b.exists() else root / "brand" / "stickers" / f"{name}.png"
+
+
 from .short import (SR, Line, Shot, _words_with_weights, build_timeline, caption_image,
                     load_audio, music_bed, sfx_pop, sfx_whoosh, trim_silence)
 
@@ -172,6 +178,22 @@ def promo_frame(frame, t, dur, assets, W, H):
             im = img if q == 1 else img.resize((max(1, int(img.width * q)), max(1, int(img.height * q))))
             frame.alpha_composite(im, ((W - im.width) // 2, y + (img.height - im.height) // 2))
         y += img.height + 18
+    badges = assets.get("badges") or []
+    if badges:   # service badges pop in one by one, in a 3-wide grid, gently bobbing
+        cols = 3
+        bw = badges[0].width
+        rows_y = y + 10
+        for i, b in enumerate(badges):
+            r, c = divmod(i, cols)
+            n_in_row = min(cols, len(badges) - r * cols)
+            x0 = (W - n_in_row * (bw - 50)) / 2
+            q = ease_out_back((t - 1.2 - i * 0.55) / 0.45)
+            if q <= 0:
+                continue
+            bb = b if q == 1 else b.resize((max(1, int(b.width * q)), max(1, int(b.height * q))))
+            bob = math.sin(t * 2.4 + i) * 6
+            frame.alpha_composite(bb, (int(x0 + c * (bw - 50) + (b.width - bb.width) / 2 - 25),
+                                       int(rows_y + r * (b.height - 70) + bob + (b.height - bb.height) / 2)))
     if sticker is not None:
         q = ease_out_back((t - 0.8) / 0.5)
         if q > 0:
@@ -219,7 +241,7 @@ def render_mathshort(project, ep_id: str, spec: dict) -> Path:
     for s in shots:
         s.sticker = []
         if s.spec.get("sticker"):
-            raw, durs = load_sticker_frames(root / "brand" / "stickers" / f"{s.spec['sticker']}.png")
+            raw, durs = load_sticker_frames(art_path(root, s.spec["sticker"]))
             sw = int(W * 0.30)
             s.sticker = [_with_shadow(f.resize((sw, round(f.height * sw / f.width)), Image.LANCZOS))
                          for f in raw]
@@ -235,7 +257,7 @@ def render_mathshort(project, ep_id: str, spec: dict) -> Path:
         for l in s.lines:
             l.sticker = []
             if l.spec.get("sticker"):
-                raw, durs = load_sticker_frames(root / "brand" / "stickers" / f"{l.spec['sticker']}.png")
+                raw, durs = load_sticker_frames(art_path(root, l.spec["sticker"]))
                 sw = int(W * 0.30)
                 l.sticker = [_with_shadow(f.resize((sw, round(f.height * sw / f.width)), Image.LANCZOS))
                              for f in raw]
@@ -256,13 +278,18 @@ def render_mathshort(project, ep_id: str, spec: dict) -> Path:
             chip.putalpha(mask)
             chip.alpha_composite(img, (20, 8))
             chip_bg.append(chip)
+        badges = []
+        for bname in pc.get("badges", []):
+            b = Image.open(art_path(root, bname)).convert("RGBA")
+            bw = int(W * 0.27)
+            badges.append(_with_shadow(b.resize((bw, round(b.height * bw / b.width)), Image.LANCZOS)))
         st = None
         if pc.get("sticker"):
             raw, _ = load_sticker_frames(root / "brand" / "stickers" / f"{pc['sticker']}.png")
             sw = int(W * 0.42)
             st = _with_shadow(raw[0].resize((sw, round(raw[0].height * sw / raw[0].width)), Image.LANCZOS))
         promo_assets = {"logo": _round_logo(root / brand["logo"], int(W * 0.42)), "sticker": st,
-                        "texts": chip_bg}
+                        "texts": chip_bg, "badges": badges}
     confetti = Confetti(W)
     from .scenes import Art, doors_scene, doors_scene_art, stage_art_card
     art = Art(base / "art") if (base / "art" / "door_cut.png").exists() else None
