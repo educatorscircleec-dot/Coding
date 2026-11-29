@@ -11,9 +11,16 @@ The owner has said: **never use paid things.** This applies to every task in thi
     ZeroGPU allowance, so if it runs out, wait for the reset) and the free CPU live-motion step
     (`python -m studio livemotion`, cut-outs via BiRefNet-lite, MIT licence).
   - Voice: Kokoro on the CPU (`python -m studio voice`).
-  - Pictures: the free placeholder or compositing steps, the owner's own art in `brand/`, or
-    existing backgrounds.
+  - Pictures: painted illustrations generated on the CPU (`scripts/local_art.py`, DreamShaper 8,
+    CreativeML OpenRAIL-M + LCM-LoRA), the owner's own art in `brand/`, or existing backgrounds.
 - If something truly can't be done for free, say so plainly and stop. Don't propose a paid
   workaround.
 - Use only commercially licensed models (EduCrew is a business), e.g. no non-commercial
   licences such as RMBG-1.4.
+
+## Style rules from the owner
+- No vector/flat drawn illustrations. Use painted (raster) illustrations, like the animal backgrounds.
+- Give complete information. State the conditions a fact depends on, and the honest odds and limits
+  ("half info is a disguise").
+- Make videos lively (motion in every scene). Use the host stickers sparingly.
+- Every video ends with the EduCrew brand promotion (series/style.yaml → brand.promo).

@@ -264,7 +264,8 @@ def render_mathshort(project, ep_id: str, spec: dict) -> Path:
         promo_assets = {"logo": _round_logo(root / brand["logo"], int(W * 0.42)), "sticker": st,
                         "texts": chip_bg}
     confetti = Confetti(W)
-    from .scenes import doors_scene
+    from .scenes import Art, doors_scene, doors_scene_art, stage_art_card
+    art = Art(base / "art") if (base / "art" / "door_cut.png").exists() else None
 
     all_lines = [l for s in shots for l in s.lines]
     silent = base / f"{ep_id}_video.mp4"
@@ -300,8 +301,12 @@ def render_mathshort(project, ep_id: str, spec: dict) -> Path:
                 cur = l
         if cur is not None and cur.spec.get("doors") is not None:
             lt0 = ts - cur.start
-            stage = stage_card(card_w, card_h, ts)
-            doors_scene(stage, cur.spec["doors"], lt0, cur.dur)
+            if art is not None:   # painted illustrations
+                stage = stage_art_card(art, card_w, card_h, ts)
+                doors_scene_art(stage, cur.spec["doors"], lt0, cur.dur, art)
+            else:
+                stage = stage_card(card_w, card_h, ts)
+                doors_scene(stage, cur.spec["doors"], lt0, cur.dur)
             # camera punch-in on key moments
             if cur.spec.get("punch"):
                 k = math.exp(-max(lt0 - 0.1, 0) * 3) * (lt0 > 0.1)

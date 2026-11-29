@@ -1,9 +1,10 @@
-# Painted illustrations for math002 (free FLUX.1-schnell Space). Run: python scripts/flux_art.py episodes/math002/art.yaml
+# Painted illustrations for math002, made free on the CPU: python scripts/local_art.py episodes/math002/art.yaml
 output: output/math002/art
 style: soft painterly children's book illustration, gentle shading, warm cozy colors, cute, high quality, no text
 images:
-  stage: { prompt: "an empty cartoon game show stage, red velvet curtains on both sides, colorful spotlights from above, glowing purple stage floor, dark purple backdrop with twinkling lights, no doors, no people" }
-  door:  { prompt: "a single closed purple wooden door with a round gold knob, front view, standing upright, simple panels, plain white background", w: 640, h: 1024 }
-  glow:  { prompt: "an open doorway interior glowing with warm golden light and sparkles, empty, front view", w: 640, h: 1024 }
-  goat:  { prompt: "a cute cartoon white goat sitting and smiling, small horns, full body, plain white background", w: 768, h: 768 }
-  car:   { prompt: "a shiny red cartoon car with a big bow on top, front three-quarter view, full car visible, plain white background", w: 768, h: 768 }
+  stage: { prompt: "an empty cartoon game show stage, red velvet curtains on both sides, colorful spotlights from above, glowing purple stage floor, dark purple backdrop with twinkling lights, no doors, no people", w: 640, h: 640 }
+  door:  { prompt: "a closed purple wooden door standing alone, isolated object, centered, front view, gold round knob, whole door fully visible with white margin around it, no wall, no frame, white background", w: 512, h: 768, seed: 21 }
+  glow:  { prompt: "warm golden glowing light with soft sparkles and bokeh, abstract magical background, empty, no people, no objects", w: 512, h: 768, seed: 5 }
+  goat:  { prompt: "a cute cartoon white goat sitting and smiling, small horns, full body, plain white background", w: 512, h: 512 }
+  car:   { prompt: "a small cute cartoon red car, side view, centered, the whole car fully visible with wide white margin, isolated on white background", w: 512, h: 512, seed: 3 }
+negative: people, person, child, text, letters, watermark, signature, blurry, deformed, ugly, extra legs, photo, realistic, 3d render
